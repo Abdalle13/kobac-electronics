@@ -81,7 +81,7 @@ const AdminDashboard = () => {
         </header>
 
         <main className="flex-1 p-4 lg:p-8 overflow-y-auto w-full">
-          {activeTab === 'overview' && <OverviewTab />}
+          {activeTab === 'overview' && <OverviewTab onSelectTab={selectTab} />}
           {activeTab === 'products' && <ProductsTab search={search} />}
           {activeTab === 'orders' && <OrdersTab search={search} />}
           {activeTab === 'reviews' && <ReviewsTab search={search} />}

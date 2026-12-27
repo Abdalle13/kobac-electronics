@@ -23,8 +23,11 @@ const Trend = ({ pct }) => {
   );
 };
 
-const StatCard = ({ icon: Icon, label, value, tone, trend }) => (
-  <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6">
+const StatCard = ({ icon: Icon, label, value, tone, trend, onClick }) => (
+  <div
+    onClick={onClick}
+    className={`bg-surface border border-line rounded-2xl p-5 sm:p-6 transition-colors ${onClick ? 'cursor-pointer hover:border-primary/40' : ''}`}
+  >
     <div className="flex items-center gap-3 mb-4">
       <div className={`p-2.5 rounded-xl border ${tone}`}>
         <Icon className="w-5 h-5" />
@@ -38,7 +41,7 @@ const StatCard = ({ icon: Icon, label, value, tone, trend }) => (
   </div>
 );
 
-const OverviewTab = () => {
+const OverviewTab = ({ onSelectTab }) => {
   const dispatch = useDispatch();
   const { products, loading: productsLoading } = useSelector((s) => s.products);
   const { orders, loading: ordersLoading } = useSelector((s) => s.order);
@@ -82,10 +85,10 @@ const OverviewTab = () => {
   return (
     <div className="space-y-6 sm:space-y-8">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        <StatCard icon={DollarSign} label="Total Revenue" value={formatCurrency(revenue)} tone="bg-primary/10 text-primary border-primary/20" trend={stats.salesTrend} />
-        <StatCard icon={ShoppingBag} label="Orders" value={orders.length} tone="bg-success/10 text-success border-success/20" trend={stats.ordersTrend} />
-        <StatCard icon={Users} label="Active Users" value={stats.totalUsers} tone="bg-accent/10 text-accent border-accent/20" />
-        <StatCard icon={Package} label="Products" value={products.length} tone="bg-primary/10 text-primary border-primary/20" />
+        <StatCard icon={DollarSign} label="Total Revenue" value={formatCurrency(revenue)} tone="bg-primary/10 text-primary border-primary/20" trend={stats.salesTrend} onClick={() => onSelectTab?.('finance')} />
+        <StatCard icon={ShoppingBag} label="Orders" value={orders.length} tone="bg-success/10 text-success border-success/20" trend={stats.ordersTrend} onClick={() => onSelectTab?.('orders')} />
+        <StatCard icon={Users} label="Active Users" value={stats.totalUsers} tone="bg-accent/10 text-accent border-accent/20" onClick={() => onSelectTab?.('users')} />
+        <StatCard icon={Package} label="Products" value={products.length} tone="bg-primary/10 text-primary border-primary/20" onClick={() => onSelectTab?.('products')} />
       </div>
 
       <div className="bg-surface border border-line rounded-2xl p-5 sm:p-8">

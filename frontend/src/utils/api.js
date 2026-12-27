@@ -1,8 +1,20 @@
 import axios from 'axios';
 import { isTokenExpired, clearStoredUser } from './authToken';
 
+const resolveBaseUrl = () => {
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname;
+    const isLocal = host === 'localhost' || host === '127.0.0.1';
+    if (!isLocal) {
+      return '/api';
+    }
+  }
+  return import.meta.env.VITE_API_URL || '/api';
+};
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'https://kobac-electronics-ebkh.vercel.app/api',
+  baseURL: resolveBaseUrl(),
+  timeout: 20000,
 });
 
 // Attach the JWT, unless it has already expired.
