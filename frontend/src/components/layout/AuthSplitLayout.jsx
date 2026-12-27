@@ -31,8 +31,8 @@ const AuthSplitLayout = ({ title, subtitle, children }) => {
       <aside className="hidden lg:flex flex-col justify-between bg-[#0B1220] text-white border-r border-line p-10 xl:p-14">
         <div>
           <Link to="/" className="inline-flex items-center gap-3 w-fit">
-            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center overflow-hidden">
-              <img src="/favicon.svg" alt={brand} className="w-6 h-6 object-contain brightness-0 invert" />
+            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center overflow-hidden">
+              <img src="/favicon.svg" alt={brand} className="w-7 h-7 object-contain" />
             </div>
             <div>
               <p className="font-bold text-lg leading-tight text-white">{brand}</p>
